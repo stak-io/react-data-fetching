@@ -4,12 +4,65 @@ import "./App.css";
 
 const API_URL = "https://jsonplaceholder.typicode.com/posts?_limit=12";
 
-function PostCard({ post }) {
+const descriptions = [
+  {
+    title: "Getting Started with Web Development",
+    body: "Explore the fundamentals of web development and learn how websites are built using modern technologies.",
+  },
+  {
+    title: "Understanding JavaScript",
+    body: "Discover how JavaScript makes websites interactive and brings dynamic functionality to web applications.",
+  },
+  {
+    title: "The Basics of React",
+    body: "Learn how React helps developers build reusable components and create interactive user interfaces.",
+  },
+  {
+    title: "Working with Components",
+    body: "Understand how reusable components make applications easier to organize, maintain, and improve.",
+  },
+  {
+    title: "Introduction to CSS",
+    body: "Learn how CSS controls the appearance, layout, colors, and overall design of a website.",
+  },
+  {
+    title: "Understanding API Requests",
+    body: "Explore how applications communicate with external services to retrieve and exchange information.",
+  },
+  {
+    title: "Managing State in React",
+    body: "Discover how React state helps applications keep track of information and update the interface.",
+  },
+  {
+    title: "Building Better User Interfaces",
+    body: "Learn simple design principles that make websites more accessible, attractive, and user-friendly.",
+  },
+  {
+    title: "Introduction to Responsive Design",
+    body: "Understand how responsive layouts help websites work smoothly across phones, tablets, and desktops.",
+  },
+  {
+    title: "Handling Errors in Applications",
+    body: "Learn why error handling matters and how applications can provide helpful feedback when something goes wrong.",
+  },
+  {
+    title: "Understanding Asynchronous JavaScript",
+    body: "Explore how asynchronous operations allow applications to perform tasks without blocking the interface.",
+  },
+  {
+    title: "Improving Your React Skills",
+    body: "Practice building projects, organizing code, and learning the techniques used in modern React development.",
+  },
+];
+
+function PostCard({ post, index }) {
+  const content = descriptions[index];
+
   return (
     <article className="post-card">
       <span className="post-number">POST #{post.id}</span>
-      <h2>{post.title}</h2>
-      <p>{post.body}</p>
+      <h2>{content.title}</h2>
+      <p>{content.body}</p>
       <span className="user-id">User ID: {post.userId}</span>
     </article>
   );
@@ -125,8 +178,12 @@ function App() {
         {!loading && !error && posts.length > 0 && (
           <>
             <div className="posts-grid">
-              {posts.map((post) => (
-                <PostCard key={post.id} post={post} />
+              {posts.map((post, index) => (
+                <PostCard
+                  key={post.id}
+                  post={post}
+                  index={index % descriptions.length}
+                />
               ))}
             </div>
 
